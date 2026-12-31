@@ -4,6 +4,7 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.RemoteInput;
 import android.app.job.JobInfo;
 import android.app.job.JobScheduler;
 import android.content.ComponentName;
@@ -84,14 +85,16 @@ final class Notifs {
   static int idDe(String ruta) { return ("msg|" + ruta).hashCode(); }
 
   /** El mismo aviso puede llegar por push y por la página: se muestra una sola vez. */
-  static synchronized void mostrar(Context c, String titulo, String texto, String ruta) {
+  static synchronized void mostrar(Context c, String titulo, String texto, String ruta) { mostrar(c, titulo, texto, ruta, false); }
+
+  static synchronized void mostrar(Context c, String titulo, String texto, String ruta, boolean callado) {
     if (titulo == null || titulo.length() == 0) titulo = "Frontibarrio";
     if (texto == null || texto.length() == 0) texto = "Mensaje nuevo";
     SharedPreferences p = prefs(c);
     String clave = ruta + "\n" + texto;
     long ahora = System.currentTimeMillis();
-    if (clave.equals(p.getString("ultClave", "")) && ahora - p.getLong("ultHora", 0) < 20000) return;
-    p.edit().putString("ultClave", clave).putLong("ultHora", ahora).commit();
+    if (!callado && clave.equals(p.getString("ultClave", "")) && ahora - p.getLong("ultHora", 0) < 20000) return;
+    if (!callado) p.edit().putString("ultClave", clave).putLong("ultHora", ahora).commit();
     canales(c);
     int id = idDe(ruta);
     Intent i = new Intent(c, MainActivity.class).putExtra("ruta", ruta)
@@ -102,8 +105,25 @@ final class Notifs {
     b.setSmallIcon(R.drawable.ic_notif).setContentTitle(titulo).setContentText(texto)
         .setStyle(new Notification.BigTextStyle().bigText(texto)).setAutoCancel(true).setColor(0xFF8DC63F)
         .setCategory(Notification.CATEGORY_MESSAGE).setWhen(ahora).setShowWhen(true).setContentIntent(pi);
+    b.setOnlyAlertOnce(callado);
+    if (ruta.startsWith("chat:")) {
+      Intent r = new Intent(c, Respuesta.class).setAction("responder." + ruta).putExtra("ruta", ruta).putExtra("titulo", titulo)
+          .addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
+      PendingIntent pr = PendingIntent.getBroadcast(c, id, r, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0));
+      b.addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, R.drawable.ic_notif), "Responder", pr)
+          .addRemoteInput(new RemoteInput.Builder("texto").setLabel("Escribe un mensaje").build()).build());
+    }
     try { b.setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.logo_notif)); } catch (Throwable t) { /* sin logo */ }
     try { nm(c).notify(id, b.build()); } catch (Exception e) { /* sin permiso */ }
+  }
+
+  /** Lo que se ve después de contestar: sin sonido y se va solo. */
+  static void respondido(Context c, String titulo, String texto, String ruta) {
+    canales(c);
+    Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, "msg").setTimeoutAfter(4000) : new Notification.Builder(c);
+    b.setSmallIcon(R.drawable.ic_notif).setContentTitle(titulo).setContentText("Tú: " + texto).setAutoCancel(true)
+        .setOnlyAlertOnce(true).setColor(0xFF8DC63F);
+    try { nm(c).notify(idDe(ruta), b.build()); } catch (Exception e) { /* sin permiso */ }
   }
 
   static void quitar(Context c, String ruta) { nm(c).cancel(idDe(ruta)); }

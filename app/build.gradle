@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.frontibarrio.app'
   compileSdk 35
-  defaultConfig { applicationId 'com.frontibarrio.app'; minSdk 24; targetSdk 34; versionCode 3; versionName '2.0' }
+  defaultConfig { applicationId 'com.frontibarrio.app'; minSdk 24; targetSdk 34; versionCode 4; versionName '2.1' }
   buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'reglas.pro' } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
   lint { checkReleaseBuilds false; abortOnError false }

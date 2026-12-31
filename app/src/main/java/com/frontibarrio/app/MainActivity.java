@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Base64;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -32,6 +33,8 @@ public class MainActivity extends Activity {
   ValueCallback<Uri[]> fileCb;
   Uri cameraUri;
   boolean yaPedido;
+  static final String MIC = "android.permission.RECORD_AUDIO";
+  PermissionRequest pideMic;
 
   static String limpia(String r) { return r == null ? "" : r.replaceAll("[^A-Za-z0-9:_\\-]", ""); }
 
@@ -56,7 +59,7 @@ public class MainActivity extends Activity {
     s.setMediaPlaybackRequiresUserGesture(false);
     s.setTextZoom(100);
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
-    s.setUserAgentString(s.getUserAgentString() + " FrontiApp/2.0");
+    s.setUserAgentString(s.getUserAgentString() + " FrontiApp/2.1");
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
@@ -72,6 +75,8 @@ public class MainActivity extends Activity {
     });
     web.setWebChromeClient(new WebChromeClient() {
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) { return elegir(cb, p); }
+      @Override public void onPermissionRequest(PermissionRequest r) { runOnUiThread(() -> microfono(r)); }
+      @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (pideMic == r) pideMic = null; }
     });
     web.addJavascriptInterface(new Puente(this), "WifoodNative");
     setContentView(web);
@@ -118,7 +123,28 @@ public class MainActivity extends Activity {
     web.evaluateJavascript("(function(){try{return window.wifoodBack?!!window.wifoodBack():false}catch(e){return false}})()",
         v -> { if (!"true".equals(v)) super.onBackPressed(); });
   }
-  @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { js("window.pintarNotif&&pintarNotif()"); }
+  @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) {
+    if (c == 32) {
+      PermissionRequest m = pideMic;
+      pideMic = null;
+      if (m == null) return;
+      if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) m.grant(new String[] {PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+      else m.deny();
+      return;
+    }
+    js("window.pintarNotif&&pintarNotif()");
+  }
+
+  /** Solo la página de Frontibarrio puede usar el micrófono, y solo para grabar audio. */
+  void microfono(PermissionRequest r) {
+    boolean audio = false;
+    for (String x : r.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x)) audio = true;
+    if (!audio || !"https".equals(r.getOrigin().getScheme()) || !HOST.equals(r.getOrigin().getHost())) { r.deny(); return; }
+    if (checkSelfPermission(MIC) == PackageManager.PERMISSION_GRANTED) { r.grant(new String[] {PermissionRequest.RESOURCE_AUDIO_CAPTURE}); return; }
+    if (pideMic != null) pideMic.deny();
+    pideMic = r;
+    requestPermissions(new String[] {MIC}, 32);
+  }
 
   void pedirPermiso() {
     if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(PERM) != PackageManager.PERMISSION_GRANTED && !yaPedido) {

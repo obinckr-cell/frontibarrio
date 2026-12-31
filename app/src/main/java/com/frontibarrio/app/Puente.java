@@ -20,5 +20,6 @@ final class Puente {
   @JavascriptInterface public String primerPlano() { return MainActivity.VISIBLE ? "si" : "no"; }
   @JavascriptInterface public String rutaPendiente() { String r = MainActivity.RUTA; MainActivity.RUTA = ""; return r; }
   @JavascriptInterface public String guardarArchivo(String n, String mime, String b64) { return a.guardar(n, mime, b64); }
-  @JavascriptInterface public String version() { return "2.0"; }
+  @JavascriptInterface public String microfono() { return "si"; }
+  @JavascriptInterface public String version() { return "2.1"; }
 }
