@@ -1624,7 +1624,7 @@ async function mandarN(cid,base,de,txt,pid,modo,extra){
   if(quien==="cli")c.lc=f;if(quien==="tienda")c.lt=f;
   await nube(DB.doc("chats/"+cid).set(sinUndef(c),{merge:true}));
   if(CHAT_ID===cid&&!ESCUCHA_CHAT)escucharChat(cid);
-  return nube(DB.collection(`chats/${cid}/msgs`).add(sinUndef({de,txt:txt||(pid?"🧾 Nuevo pedido":""),f,t:f,pid:pid||null,uid:UID,...(extra||{})})));
+  return nube(DB.collection(`chats/${cid}/msgs`).add(sinUndef({de,txt:txt||(pid?"🧾 Nuevo pedido":""),f,t:f,pid:pid||null,uid:UID,...(extra||{})}))).then(r=>{avisarPush(cid);return r});
 }
 function escucharChat(cid){
   if(ESCUCHA_CHAT&&CHAT_ID===cid)return;
@@ -1749,7 +1749,7 @@ function revisarAvisos(){
     const comoT=c.dueno===UID&&c.cli!==UID;
     if(c.ultimoPor===UID||(comoT?u.de==="tienda":u.de==="cli"))return;
     if(VISTA==="chat"&&cidActual()===c.id&&!enFondo())return;
-    avisar(comoT?(c.cliN||"Cliente"):(c.tn||"Tienda"),u.txt||"Mensaje nuevo","chat:"+c.id);
+    avisar(comoT?(c.cliN||"Cliente"):(c.tn||"Tienda"),c.ultimoTxt||u.txt||"Mensaje nuevo","chat:"+c.id);
   });
   AV_VISTO=ahora;
 }
@@ -1771,13 +1771,34 @@ function abrirRuta(ruta,n=0){
   cerrarHoja();if(c.dueno===UID&&c.cli!==UID)abrirChat(c.id,"tienda");else abrirChat(c.t);
 }
 function quitarAviso(cid){try{if(window.WifoodNative&&WifoodNative.quitar)WifoodNative.quitar("msg","chat:"+cid)}catch(_){}}
+/* push: el programa de Google (Apps Script) que avisa al instante al celular de la otra persona */
+const PUSH_URL="https://script.google.com/macros/s/AKfycbyo8iHP7slWGUc_rhGoe59c7PnN_kcqVadxgryOULhIsSNedtgQVSK9ieMI1Tc19vQO/exec";
+async function pushPedir(o){
+  const u=AUTH&&AUTH.currentUser;if(!PUSH_URL||!u)return null;
+  const r=await fetch(PUSH_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...o,id:await u.getIdToken()}),keepalive:true});
+  return r.json();
+}
+const avisarPush=cid=>{pushPedir({a:"aviso",cid}).catch(e=>console.warn("push:",e))};
+/* registra este celular con la cuenta que está usando la app */
+async function pushToken(){
+  const W=window.WifoodNative;if(!(W&&W.tokenPush&&W.pushListo)||!UID||AJ.avisos===false)return;
+  const t=W.tokenPush();if(!PUSH_URL||!t){W.pushListo("no");return}
+  const k=UID+"|"+t,g=leer("tc_push",{});
+  if(g.k===k&&Date.now()-g.f<3*864e5){W.pushListo("si");return}
+  try{const x=await pushPedir({a:"token",token:t});if(!x||!x.ok)throw x;guardar("tc_push",{k,f:Date.now()});W.pushListo("si")}
+  catch(e){console.warn("push:",e);if(g.k!==k)W.pushListo("no")}
+}
+function pushQuitar(){
+  const W=window.WifoodNative,t=W&&W.tokenPush?W.tokenPush():"";localStorage.removeItem("tc_push");
+  return t?Promise.race([pushPedir({a:"quitar",token:t}).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]):Promise.resolve();
+}
 /* la app de Android revisa los mensajes aunque esté cerrada */
 function syncNativo(){
   if(!(window.WifoodNative&&typeof WifoodNative.configurar==="function"))return;
   try{
     const u=AUTH&&AUTH.currentUser;
     if(!u||AJ.avisos===false){WifoodNative.configurar("");return}
-    WifoodNative.configurar(JSON.stringify({uid:u.uid,rt:u.refreshToken||"",key:FIREBASE_CONFIG.apiKey,proj:FIREBASE_CONFIG.projectId,nombre:nom(),n:{msg:true,prod:false,info:false,muro:false,coms:false},ints:[],cats:[],bloq:[]}));
+    WifoodNative.configurar(JSON.stringify({uid:u.uid,rt:u.refreshToken||"",key:FIREBASE_CONFIG.apiKey,proj:FIREBASE_CONFIG.projectId,nombre:nom(),n:{msg:true,prod:false,info:false,muro:false,coms:false},ints:[],cats:[],bloq:[]}));pushToken();
   }catch(_){}
 }
 const permisoAvisos=()=>{try{if(NATIVO())return WifoodNative.permiso()==="si";return "Notification" in window&&Notification.permission==="granted"}catch(_){return false}};
@@ -1987,7 +2008,7 @@ document.addEventListener("change",async e=>{
     N.conf("cats",CATST).then(()=>toast("Nombre guardado"));return}
   if(el.id==="colorLibre"){A.color(el.value);return}
   if(el.id==="ajLuz"){AJ.luz=el.checked;guardar("tc_ajustes",AJ);aplicarAjustes();return}
-  if(el.id==="ajAvisos"){AJ.avisos=el.checked;guardar("tc_ajustes",AJ);syncNativo();toast(el.checked?"Notificaciones activadas":"Notificaciones apagadas");return}
+  if(el.id==="ajAvisos"){AJ.avisos=el.checked;guardar("tc_ajustes",AJ);if(!el.checked)pushQuitar();syncNativo();toast(el.checked?"Notificaciones activadas":"Notificaciones apagadas");return}
   if(el.id==="ajFoto"){AJ.foto=el.checked;guardar("tc_ajustes",AJ);toast(el.checked?"Las fotos se mejorarán al subirlas":"Las fotos se suben tal cual");return}
   if(el.id==="ajAnim"){AJ.anim=el.checked;guardar("tc_ajustes",AJ);aplicarAjustes();toast(el.checked?"Animaciones activadas":"Animaciones apagadas");return}
   if(el.id==="imp"){toast("Con la nube los datos ya quedan guardados en Firebase");return}
@@ -2266,7 +2287,7 @@ const A={
   comprarYa(id){const p=prod(id);if(!p)return;agregar(id,CANT);cerrarHoja();setTimeout(()=>abrirPedido(p.t),250)},
   hablarP(id){const p=prod(id);if(!p)return;cerrarHoja();abrirChat(p.t);CHAT_PROD=id;setTimeout(()=>{const i=$("#chatTxt");if(i&&!i.value){i.value=`Hola, me interesa: ${p.n} (${pesos(p.p)})`;i.focus()}},350)},
   instalar(){if(window.instalarApp)instalarApp();else toast("Abre el menú ⋮ de Chrome → Instalar app")},
-  cerrarSesion(){if(!confirm("¿Cerrar sesión?"))return;ADMIN=false;sessionStorage.removeItem("tc_admin");AUTH.signOut()},
+  cerrarSesion(){if(!confirm("¿Cerrar sesión?"))return;ADMIN=false;sessionStorage.removeItem("tc_admin");pushQuitar().then(()=>AUTH.signOut())},
   modoEntrar(v){MODO_ENTRAR=v;pintarEntrar()},
   olvide(){const c=($("#eC")||{}).value;if(!c){$("#eMsg").textContent="Escribe tu correo arriba y vuelve a tocar aquí";return}AUTH.sendPasswordResetEmail(c).then(()=>$("#eMsg").textContent="Te enviamos un correo para cambiar la contraseña").catch(e=>$("#eMsg").textContent=ERR_AUTH[e.code]||"No se pudo enviar")},
   sembrar, quitarEjemplos,
