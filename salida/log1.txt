@@ -1,87 +1,84 @@
-12-31 05:33:13.951   521   535 V SplashScreenExceptionList: SplashScreen checking exception for package com.frontibarrio.app (target sdk:34) -> false
-12-31 05:33:13.971   838   871 V WindowManagerShell: Transition requested: android.os.BinderProxy@a6b8bd5 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.frontibarrio.app/.MainActivity } baseActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} topActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} numActivities=1 lastActiveTime=46486 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@239fea} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2e092db com.frontibarrio.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 05:33:13.972   521   535 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.frontibarrio.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-12-31 05:33:14.004   521   534 D CoreBackPreview: Window{32b1e02 u0 Splash Screen com.frontibarrio.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1dc9950, mPriority=0, mIsAnimationCallback=false}
-12-31 05:33:14.261   839   839 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.frontibarrio.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-12-31 05:33:14.289   521   538 V WindowManager: Sent Transition #6 createdAt=12-31 05:33:13.915 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.frontibarrio.app/.MainActivity } baseActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} topActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} numActivities=1 lastActiveTime=46486 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{908b1b Task{7191a6d #8 type=standard A=10192:com.frontibarrio.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{9cfa4b8 com.frontibarrio.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 05:33:14.289   521   538 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{908b1b Task{7191a6d #8 type=standard A=10192:com.frontibarrio.app}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x906703 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{fe96291 Task{238359f #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x6ba2ac0 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-12-31 05:33:14.422   521   549 I ActivityManager: Start proc 3010:com.frontibarrio.app/u0a192 for next-top-activity {com.frontibarrio.app/com.frontibarrio.app.MainActivity}
-12-31 05:33:14.521   521   807 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.frontibarrio.app, mAppProcessToken='null'}
-12-31 05:33:15.225  3010  3010 W ziparchive: Unable to open '/data/app/~~ZVUpkM_BTSXk-OueU1k7Tw==/com.frontibarrio.app-z1Pwz69g0wKT7adfMGniRQ==/base.dm': No such file or directory
-12-31 05:33:15.225  3010  3010 W ziparchive: Unable to open '/data/app/~~ZVUpkM_BTSXk-OueU1k7Tw==/com.frontibarrio.app-z1Pwz69g0wKT7adfMGniRQ==/base.dm': No such file or directory
-12-31 05:33:15.271  3010  3010 D nativeloader: Configuring clns-6 for other apk /data/app/~~ZVUpkM_BTSXk-OueU1k7Tw==/com.frontibarrio.app-z1Pwz69g0wKT7adfMGniRQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~ZVUpkM_BTSXk-OueU1k7Tw==/com.frontibarrio.app-z1Pwz69g0wKT7adfMGniRQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.frontibarrio.app
-12-31 05:33:15.354  3010  3010 V GraphicsEnvironment: ANGLE GameManagerService for com.frontibarrio.app: false
-12-31 05:33:15.354  3010  3010 V GraphicsEnvironment: com.frontibarrio.app is not listed in per-application setting
-12-31 05:33:15.444  3010  3010 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:33:15.453  3010  3010 I FirebaseInitProvider: FirebaseApp initialization successful
-12-31 05:33:16.049  3010  3213 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.frontibarrio.app/app_webview/variations_seed_new"
-12-31 05:33:16.049  3010  3213 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.frontibarrio.app/app_webview/variations_seed"
-12-31 05:33:16.087  1737  2497 I FA      : App measurement disabled via the manifest
-12-31 05:33:16.089  1737  2497 I FA      : App measurement initialized, version: 77020
-12-31 05:33:16.090  1737  2497 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-31 05:33:16.090  1737  2497 I FA      : To enable faster debug mode event logging run:
-12-31 05:33:16.090  1737  2497 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
-12-31 05:33:16.565  3010  3252 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.frontibarrio.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
-12-31 05:33:16.566  3010  3250 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.frontibarrio.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
-12-31 05:33:16.712   521  2768 D ConnectivityService: requestNetwork for uid/pid:10192/3010 activeRequest: null callbackRequest: 81 [NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-31 05:33:16.817  3010  3164 W rontibarrio.app: Long monitor contention with owner TAG (3181) at java.lang.String com.google.firebase.messaging.FirebaseMessaging.a()(SourceFile:154) waiters=0 in java.lang.String com.google.firebase.messaging.FirebaseMessaging.a() for 1.227s
-12-31 05:33:16.989   521   758 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
-12-31 05:33:16.989   521   758 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
-12-31 05:33:16.989   521   758 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
-12-31 05:33:16.989   521   758 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
-12-31 05:33:17.334   521   549 I ActivityManager: Start proc 3344:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.frontibarrio.app/org.chromium.content.app.SandboxedProcessService0:0}
-12-31 05:33:17.632   521  2538 D CoreBackPreview: Window{e6e83c1 u0 com.frontibarrio.app/com.frontibarrio.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@61f2386, mPriority=0, mIsAnimationCallback=false}
-12-31 05:33:17.947   521  2859 I ImeTracker: com.frontibarrio.app:4ee0822b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-31 05:33:17.948   521  2859 I ImeTracker: com.frontibarrio.app:4ee0822b: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 05:33:17.976  1553  1553 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.frontibarrio.app fieldId=0 fieldName=null extras=null}, false)
-12-31 05:33:17.981   521  2859 W InputManager-JNI: Input channel object '32b1e02 Splash Screen com.frontibarrio.app (client)' was disposed without first being removed with the input manager!
-12-31 05:33:17.995   521  2836 D CoreBackPreview: Window{32b1e02 u0 Splash Screen com.frontibarrio.app EXITING}: Setting back callback null
-12-31 05:33:18.014   521   538 W ziparchive: Unable to open '/data/app/~~ZVUpkM_BTSXk-OueU1k7Tw==/com.frontibarrio.app-z1Pwz69g0wKT7adfMGniRQ==/base.dm': No such file or directory
-12-31 05:33:18.016   521   538 I ActivityTaskManager: Displayed com.frontibarrio.app/.MainActivity for user 0: +4s21ms
-12-31 05:33:18.561  1055  1055 D CarrierSvcBindHelper: onPackageAdded: com.frontibarrio.app
-12-31 05:33:18.570  1055  1300 D ImsResolver: maybeAddedImsService, packageName: com.frontibarrio.app
-12-31 05:33:18.694  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.frontibarrio.app
-12-31 05:33:18.762  1055  1300 D ImsResolver: maybeAddedImsService, packageName: com.frontibarrio.app
-12-31 05:33:20.134  1415  1634 W GmsClient: unable to connect to service: com.google.android.gms.home.service.START on com.google.android.gms
-12-31 05:33:23.915   521  2061 W ProcessStats: Tracking association SourceState{3acdf21 com.frontibarrio.app/10192 BTop #1545} whose proc state 2 is better than process ProcessState{b3ea28d com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (10984 skipped)
-12-31 05:33:24.987  3010  3010 I chromium: [INFO:CONSOLE(1)] "[2026-12-31T05:33:24.982Z]  @firebase/firestore: Firestore (10.12.2): enableMultiTabIndexedDbPersistence() will be deprecated in the future, you can use `FirestoreSettings.cache` instead.", source: https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js (1)
-12-31 05:33:25.118  1737  2454 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
-12-31 05:33:25.134  2324  3332 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
-12-31 05:33:25.179  1853  2677 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
-12-31 05:33:26.993  3010  3181 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: java.util.concurrent.ExecutionException: java.io.IOException: AUTHENTICATION_FAILED. Won't retry the operation.
-12-31 05:33:27.937  3010  3010 I chromium: [INFO:CONSOLE(1)] "[2026-12-31T05:33:27.929Z]  @firebase/firestore: Firestore (10.12.2): enableMultiTabIndexedDbPersistence() will be deprecated in the future, you can use `FirestoreSettings.cache` instead.", source: https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js (1)
-12-31 05:33:29.299  1673  1673 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.frontibarrio.app], userId:[0], reason:[package is added.].
-12-31 05:33:29.863  1673  1673 I AiAiEcho: AppFetcherImpl onPackageChanged com.frontibarrio.app.
-12-31 05:33:29.863  1673  2555 I AiAiEcho: AppIndexer Package:[com.frontibarrio.app] UserProfile:[0] Enabled:[true].
-12-31 05:33:29.864  1673  2555 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.frontibarrio.app], userId:[0], reason:[package is updated.].
-12-31 05:33:30.290  1673  2070 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
-12-31 05:33:30.346  4060  4149 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
-12-31 05:33:33.110  1467  3981 I BlockstoreStorage: Clearing Blockstore Data for package com.frontibarrio.app [CONTEXT service_id=258 ]
-12-31 05:33:41.604  1673  2070 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
-12-31 05:33:42.493  1673  2070 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
-12-31 05:33:42.551  1673  2070 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
-12-31 05:33:42.661  1673  2070 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
-12-31 05:33:42.743  1673  2070 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
-12-31 05:33:42.744  1673  2070 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
-12-31 05:33:42.954  3010  3010 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.frontibarrio.app
-12-31 05:33:50.914  4439  4524 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:33:50.925  4439  4573 I BugleNetwork: FirebaseRegistrationStartupTask: Enabling Firebase component
-12-31 05:33:54.833  4439  4970 I BugleNetwork: NewLightTickleFcmHandler: Handling firebase new token
-12-31 05:33:54.836  4439  4573 I BugleNetwork: NewLightTickleFcmHandler: Successfully handled firebase new token.
-12-31 05:33:54.845  4439  4970 I BugleNetwork: NewLightTickleFcmHandler: Handling firebase new token
-12-31 05:33:54.897  4439  4561 I BugleNetwork: NewLightTickleFcmHandler: Successfully handled firebase new token.
-12-31 05:34:00.931  1673  2096 I AiAiNowPlaying: Now Playing config changed. Refreshing FA controller
-12-31 05:34:07.368  5216  5258 W GmsClient: unable to connect to service: com.google.android.gms.home.service.START on com.google.android.gms
-12-31 05:34:33.665  5216  5900 I PTCommittedOperation: Receive new configuration for com.google.android.gms.firebase.auth
-12-31 05:34:33.667  5278  5871 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.firebase.auth [CONTEXT service_id=340 ]
-12-31 05:34:33.678  5216  5600 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.firebase.auth [CONTEXT service_id=204 ]
-12-31 05:34:33.678  5216  5600 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.firebase.auth
+12-31 15:36:23.530  1041  1344 D ImsResolver: maybeAddedImsService, packageName: com.frontibarrio.app
+12-31 15:36:23.728   519  3183 V SplashScreenExceptionList: SplashScreen checking exception for package com.frontibarrio.app (target sdk:34) -> false
+12-31 15:36:23.734   832   867 V WindowManagerShell: Transition requested: android.os.BinderProxy@2a91868 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.frontibarrio.app/.MainActivity } baseActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} topActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} numActivities=1 lastActiveTime=48411 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@fdf4481} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{5b5a926 com.frontibarrio.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 15:36:23.739   519  3183 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.frontibarrio.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-31 15:36:23.762   519   897 D CoreBackPreview: Window{5b396e1 u0 Splash Screen com.frontibarrio.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@da810f4, mPriority=0, mIsAnimationCallback=false}
+12-31 15:36:23.931   519   536 V WindowManager: Sent Transition #6 createdAt=12-31 15:36:23.607 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.frontibarrio.app/.MainActivity } baseActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} topActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.frontibarrio.app/com.frontibarrio.app.MainActivity} numActivities=1 lastActiveTime=48411 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d5db28b Task{738f91d #8 type=standard A=10192:com.frontibarrio.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{fcd8f68 com.frontibarrio.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 15:36:23.931   519   536 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d5db28b Task{738f91d #8 type=standard A=10192:com.frontibarrio.app}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xcaf4860 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ea7ef81 Task{1e45f5a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xce9c9c1 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-31 15:36:24.086  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.frontibarrio.app
+12-31 15:36:24.153   519   547 I ActivityManager: Start proc 3598:com.frontibarrio.app/u0a192 for next-top-activity {com.frontibarrio.app/com.frontibarrio.app.MainActivity}
+12-31 15:36:24.468  3598  3598 W ziparchive: Unable to open '/data/app/~~3jPmC8qxDOwPE-r4Ngbh-g==/com.frontibarrio.app-wwPNlnBTR6fht0rTeUzbCg==/base.dm': No such file or directory
+12-31 15:36:24.468  3598  3598 W ziparchive: Unable to open '/data/app/~~3jPmC8qxDOwPE-r4Ngbh-g==/com.frontibarrio.app-wwPNlnBTR6fht0rTeUzbCg==/base.dm': No such file or directory
+12-31 15:36:24.483  1041  1344 D ImsResolver: maybeAddedImsService, packageName: com.frontibarrio.app
+12-31 15:36:24.485  3598  3598 D nativeloader: Configuring clns-6 for other apk /data/app/~~3jPmC8qxDOwPE-r4Ngbh-g==/com.frontibarrio.app-wwPNlnBTR6fht0rTeUzbCg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~3jPmC8qxDOwPE-r4Ngbh-g==/com.frontibarrio.app-wwPNlnBTR6fht0rTeUzbCg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.frontibarrio.app
+12-31 15:36:24.602  3598  3598 V GraphicsEnvironment: ANGLE GameManagerService for com.frontibarrio.app: false
+12-31 15:36:24.602  3598  3598 V GraphicsEnvironment: com.frontibarrio.app is not listed in per-application setting
+12-31 15:36:24.659  3598  3598 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-31 15:36:24.673  3598  3598 I FirebaseInitProvider: FirebaseApp initialization successful
+12-31 15:36:24.815  1429  1735 W GmsClient: unable to connect to service: com.google.android.gms.home.service.START on com.google.android.gms
+12-31 15:36:25.415  3598  3732 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.frontibarrio.app/app_webview/variations_seed_new"
+12-31 15:36:25.416  3598  3732 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.frontibarrio.app/app_webview/variations_seed"
+12-31 15:36:25.693  3598  3669 W rontibarrio.app: Long monitor contention with owner Firebase-Messaging-Init (3652) at java.lang.String com.google.firebase.messaging.FirebaseMessaging.a()(SourceFile:154) waiters=0 in java.lang.String com.google.firebase.messaging.FirebaseMessaging.a() for 766ms
+12-31 15:36:26.055   519   547 I ActivityManager: Start proc 3787:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.frontibarrio.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 15:36:26.461   519  2774 D ConnectivityService: requestNetwork for uid/pid:10192/3598 activeRequest: null callbackRequest: 97 [NetworkRequest [ REQUEST id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 15:36:26.515   519   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
+12-31 15:36:26.515   519   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
+12-31 15:36:26.515   519   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
+12-31 15:36:26.515   519   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.frontibarrio.app UnderlyingNetworks: Null] ]
+12-31 15:36:26.750   519  3277 D CoreBackPreview: Window{8ccffa6 u0 com.frontibarrio.app/com.frontibarrio.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cdfd2fe, mPriority=0, mIsAnimationCallback=false}
+12-31 15:36:27.030   519   536 W ziparchive: Unable to open '/data/app/~~3jPmC8qxDOwPE-r4Ngbh-g==/com.frontibarrio.app-wwPNlnBTR6fht0rTeUzbCg==/base.dm': No such file or directory
+12-31 15:36:27.032   519   536 I ActivityTaskManager: Displayed com.frontibarrio.app/.MainActivity for user 0: +3s435ms
+12-31 15:36:27.076   519  2258 D CoreBackPreview: Window{5b396e1 u0 Splash Screen com.frontibarrio.app}: Setting back callback null
+12-31 15:36:27.083   519  3002 W InputManager-JNI: Input channel object '5b396e1 Splash Screen com.frontibarrio.app (client)' was disposed without first being removed with the input manager!
+12-31 15:36:27.146   519  2714 I ImeTracker: com.frontibarrio.app:e431ae57: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 15:36:27.146   519  2714 I ImeTracker: com.frontibarrio.app:e431ae57: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 15:36:27.167  1566  1566 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.frontibarrio.app fieldId=0 fieldName=null extras=null}, false)
+12-31 15:36:29.428   834   834 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.frontibarrio.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-31 15:36:31.083  3598  3669 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: java.util.concurrent.ExecutionException: java.io.IOException: AUTHENTICATION_FAILED. Won't retry the operation.
+12-31 15:36:31.583  4019  4148 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-31 15:36:32.484  3598  3598 I chromium: [INFO:CONSOLE(1)] "[2026-12-31T15:36:32.481Z]  @firebase/firestore: Firestore (10.12.2): enableMultiTabIndexedDbPersistence() will be deprecated in the future, you can use `FirestoreSettings.cache` instead.", source: https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js (1)
+12-31 15:36:34.224  1486  2700 I BlockstoreStorage: Clearing Blockstore Data for package com.frontibarrio.app [CONTEXT service_id=258 ]
+12-31 15:36:34.672  1633  1931 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
+12-31 15:36:34.958  3598  3598 I chromium: [INFO:CONSOLE(1)] "[2026-12-31T15:36:34.957Z]  @firebase/firestore: Firestore (10.12.2): enableMultiTabIndexedDbPersistence() will be deprecated in the future, you can use `FirestoreSettings.cache` instead.", source: https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js (1)
+12-31 15:36:37.050  1633  1633 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.frontibarrio.app], userId:[0], reason:[package is added.].
+12-31 15:36:37.628  1633  1633 I AiAiEcho: AppFetcherImpl onPackageChanged com.frontibarrio.app.
+12-31 15:36:37.644  1633  3820 I AiAiEcho: AppIndexer Package:[com.frontibarrio.app] UserProfile:[0] Enabled:[true].
+12-31 15:36:37.644  1633  3820 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.frontibarrio.app], userId:[0], reason:[package is updated.].
+12-31 15:36:46.266  1633  1931 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
+12-31 15:36:46.507  1633  1931 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
+12-31 15:36:46.697  1633  1931 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
+12-31 15:36:46.854  1633  1931 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
+12-31 15:36:46.855  1633  1931 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
+12-31 15:36:46.997  1633  1931 I AiAiNowPlaying: Superpacks changed. Refreshing FA controller
+12-31 15:36:51.639  4377  4462 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-31 15:36:51.656  4377  4472 I BugleNetwork: FirebaseRegistrationStartupTask: Enabling Firebase component
+12-31 15:36:53.370  4377  4912 I BugleNetwork: NewLightTickleFcmHandler: Handling firebase new token
+12-31 15:36:53.377  4377  4912 I BugleNetwork: NewLightTickleFcmHandler: Successfully handled firebase new token.
+12-31 15:36:53.377  4377  4912 I BugleNetwork: NewLightTickleFcmHandler: Handling firebase new token
+12-31 15:36:53.378  4377  4486 I BugleNetwork: NewLightTickleFcmHandler: Successfully handled firebase new token.
+12-31 15:37:01.362  1633  1973 I AiAiNowPlaying: Now Playing config changed. Refreshing FA controller
+12-31 15:37:11.573  1429  5106 I PTCommittedOperation: Receive new configuration for com.google.android.gms.firebase.auth
+12-31 15:37:11.579  1486  3383 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.firebase.auth [CONTEXT service_id=340 ]
+12-31 15:37:11.583  1429  5000 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.firebase.auth [CONTEXT service_id=204 ]
+12-31 15:37:11.583  1429  5000 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.firebase.auth
+12-31 15:37:13.838  2200  2511 W GmsClient: IGmsServiceBroker.getService failed
+12-31 15:37:13.838  2200  2511 W GmsClient: android.os.DeadObjectException
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at jfj.s(PG:15)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at jdy.run(PG:82)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at android.os.Looper.loop(Looper.java:294)
+12-31 15:37:13.838  2200  2511 W GmsClient: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-31 15:37:15.099  5287  5321 W GmsClient: unable to connect to service: com.google.android.gms.home.service.START on com.google.android.gms
 total 64
-drwxrwx--x 2 u0_a192 u0_a192 4096 2026-12-31 05:33 .
-drwx------ 9 u0_a192 u0_a192 4096 2026-12-31 05:33 ..
--rw-rw---- 1 u0_a192 u0_a192  368 2026-12-31 05:33 AwOriginVisitLoggerPrefs.xml
--rw-rw---- 1 u0_a192 u0_a192  566 2026-12-31 05:33 FirebaseHeartBeatW0RFRkFVTFRd+MTozMDMyNjU3OTkxMzc6YW5kcm9pZDo1YzRhNjJlZmRiYjNjZjk5NGE1MGEw.xml
--rw-rw---- 1 u0_a192 u0_a192  127 2026-12-31 05:33 WebViewChromiumPrefs.xml
--rw-rw---- 1 u0_a192 u0_a192  364 2026-12-31 05:33 com.google.android.gms.appid.xml
--rw-rw---- 1 u0_a192 u0_a192  137 2026-12-31 05:33 com.google.firebase.messaging.xml
--rw-rw---- 1 u0_a192 u0_a192  247 2026-12-31 05:33 frontibarrio.xml
+drwxrwx--x 2 u0_a192 u0_a192 4096 2026-12-31 15:36 .
+drwx------ 9 u0_a192 u0_a192 4096 2026-12-31 15:36 ..
+-rw-rw---- 1 u0_a192 u0_a192  368 2026-12-31 15:36 AwOriginVisitLoggerPrefs.xml
+-rw-rw---- 1 u0_a192 u0_a192  566 2026-12-31 15:36 FirebaseHeartBeatW0RFRkFVTFRd+MTozMDMyNjU3OTkxMzc6YW5kcm9pZDo1YzRhNjJlZmRiYjNjZjk5NGE1MGEw.xml
+-rw-rw---- 1 u0_a192 u0_a192  127 2026-12-31 15:36 WebViewChromiumPrefs.xml
+-rw-rw---- 1 u0_a192 u0_a192  364 2026-12-31 15:36 com.google.android.gms.appid.xml
+-rw-rw---- 1 u0_a192 u0_a192  137 2026-12-31 15:36 com.google.firebase.messaging.xml
+-rw-rw---- 1 u0_a192 u0_a192  247 2026-12-31 15:36 frontibarrio.xml

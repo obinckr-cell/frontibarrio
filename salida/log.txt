@@ -1,10 +1,25 @@
-12-31 05:33:15.444  3010  3010 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:33:15.453  3010  3010 I FirebaseInitProvider: FirebaseApp initialization successful
-12-31 05:33:16.817  3010  3164 W rontibarrio.app: Long monitor contention with owner TAG (3181) at java.lang.String com.google.firebase.messaging.FirebaseMessaging.a()(SourceFile:154) waiters=0 in java.lang.String com.google.firebase.messaging.FirebaseMessaging.a() for 1.227s
-12-31 05:33:26.993  3010  3181 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: java.util.concurrent.ExecutionException: java.io.IOException: AUTHENTICATION_FAILED. Won't retry the operation.
-12-31 05:33:50.914  4439  4524 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:35:01.982  6033  6033 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:35:01.987  6033  6033 I FirebaseInitProvider: FirebaseApp initialization successful
-    allowStartForeground=DENIED
-    startForegroundCount=0
-    infoAllowStartForeground=[callingPackage: com.frontibarrio.app; callingUid: 10192; uidState: RCVR; uidBFSL: n/a; intent: Intent { act=com.google.firebase.MESSAGING_EVENT pkg=com.frontibarrio.app }; code:DENIED; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-31 15:39:14.674  6453  6453 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 15:39:14.680  6453  6453 I AndroidRuntime: Using default boot image
+12-31 15:39:14.680  6453  6453 I AndroidRuntime: Leaving lock profiling enabled
+12-31 15:39:14.842  6453  6453 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 15:39:15.864  6453  6453 D AndroidRuntime: Shutting down VM
+12-31 15:39:42.772  6701  6701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 15:39:42.776  6701  6701 I AndroidRuntime: Using default boot image
+12-31 15:39:42.776  6701  6701 I AndroidRuntime: Leaving lock profiling enabled
+12-31 15:39:42.870  6701  6701 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 15:39:44.827  6701  6701 D AndroidRuntime: Shutting down VM
+12-31 15:39:49.921  6731  6731 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 15:39:49.925  6731  6731 I AndroidRuntime: Using default boot image
+12-31 15:39:49.925  6731  6731 I AndroidRuntime: Leaving lock profiling enabled
+12-31 15:39:50.022  6731  6731 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 15:39:51.065  6731  6731 D AndroidRuntime: Shutting down VM
+12-31 15:40:17.243  6778  6778 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 15:40:17.248  6778  6778 I AndroidRuntime: Using default boot image
+12-31 15:40:17.248  6778  6778 I AndroidRuntime: Leaving lock profiling enabled
+12-31 15:40:17.345  6778  6778 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 15:40:18.394  6778  6778 D AndroidRuntime: Shutting down VM
+12-31 15:40:23.492  6809  6809 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 15:40:23.496  6809  6809 I AndroidRuntime: Using default boot image
+12-31 15:40:23.496  6809  6809 I AndroidRuntime: Leaving lock profiling enabled
+12-31 15:40:23.591  6809  6809 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 15:40:24.646  6809  6809 D AndroidRuntime: Shutting down VM

@@ -1,5 +1,15 @@
-TOKEN: name="token">fTpv4PtrSRuP
+TOKEN: name="token">eT9GBsbJRIuO
 proceso antes: []
 aviso para otra cuenta: 
 app cerrada:                 android.text=String (La tienda confirmó el pedido)                 android.title=String (Vancho el del barrio) 
 segundo aviso:                 android.text=String (El pedido va en camino)                 android.title=String (Vancho el del barrio) 
+página https://obinckr-cell.github.io/frontibarrio/?ap=1
+puente 2.1 si
+ventana de permiso: True
+audio: grabó 3025 bytes y se escucha: true
+tocar text="(?i:responder)": 
+tocar content-desc="Send: 
+después de responder: 
+tocar text="(?i:responder)": 
+tocar content-desc="Send: 
+después de responder: 
