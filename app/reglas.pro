@@ -1,0 +1,1 @@
+-keepclassmembers class com.frontibarrio.app.Puente { @android.webkit.JavascriptInterface <methods>; }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Frontibarrio</string>
+  <!-- datos públicos del proyecto Firebase (los mismos que van en la página) -->
+  <string name="google_app_id" translatable="false">1:303265799137:android:5c4a62efdbb3cf994a50a0</string>
+  <string name="gcm_defaultSenderId" translatable="false">303265799137</string>
+  <string name="google_api_key" translatable="false">AIzaSyAuL5hnK7ARV9Mf2uG4nDPtAKW-wTwBGgA</string>
+  <string name="project_id" translatable="false">frontibarrio</string>
+</resources>
