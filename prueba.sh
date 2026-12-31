@@ -2,6 +2,7 @@ P=com.frontibarrio.app; adb root; sleep 4; adb wait-for-device
 adb install prueba.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb logcat -c; adb shell am start -n $P/.MainActivity; sleep 45
 adb exec-out screencap -p > sal/1-inicio.png
+adb logcat -d | grep -iE 'AndroidRuntime|FATAL|Firebase|frontibarrio|GmsClient|FA |SERVICE_NOT' | tail -150 > sal/log1.txt; adb shell ls -la /data/data/$P/shared_prefs >> sal/log1.txt
 D=/data/data/$P/shared_prefs/frontibarrio.xml
 echo "TOKEN: $(adb shell cat $D | grep -o 'name="token">.\{12\}')" | tee sal/r.txt
 av(){ adb shell am broadcast -a com.google.android.c2dm.intent.RECEIVE -n $P/com.google.firebase.iid.FirebaseInstanceIdReceiver --es google.message_id "$1" --es t "$2" --es x "$3" --es ruta "chat:T_C" --es para "$4" --es f "$5"; sleep 5; }
@@ -20,4 +21,4 @@ av m1 "Otra cuenta" "no debe salir" X 1; ver "aviso para otra cuenta"
 av m2 "Vancho el del barrio" "La tienda confirmó el pedido" C 9999999999998; ver "app cerrada"
 av m3 "Vancho el del barrio" "El pedido va en camino" C 9999999999999; ver "segundo aviso"
 adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > sal/2-aviso.png
-adb shell cmd statusbar collapse; adb logcat -d | grep -E "AndroidRuntime|FATAL|FirebaseMessaging|FirebaseApp" | tail -40 > sal/log.txt; adb shell dumpsys activity services $P | grep -i foreground >> sal/log.txt; true
+adb shell cmd statusbar collapse; adb logcat -d | grep -E "AndroidRuntime|FATAL|FirebaseMessaging|FirebaseApp" | tail -120 > sal/log.txt; adb shell dumpsys activity services $P | grep -i foreground >> sal/log.txt; true

@@ -1,6 +1,6 @@
 name: APK
 on: { push: { branches: [apk-push] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -23,6 +23,8 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         continue-on-error: true
         with: { api-level: 34, target: google_apis, arch: x86_64, script: bash prueba.sh }
-      - uses: actions/upload-artifact@v4
+      - name: Dejar el resultado en esta rama
         if: always()
-        with: { name: salida, path: sal }
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          rm -rf salida; mv sal salida; git add -f salida; git commit -m "Resultado de compilar" ; git push
