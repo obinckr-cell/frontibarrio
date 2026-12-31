@@ -1617,12 +1617,11 @@ const N={
 let CHAT_MSGS=[],CHAT_ID=null,ESCUCHA_CHAT=null;
 const idChat=(tid,cli)=>`${tid}_${cli}`;
 async function mandarN(cid,base,de,txt,pid,modo,extra){
-  /* los mensajes automáticos no cambian quién escribió de último */
+  /* ultimoPor es siempre quien hizo la acción, también en los automáticos: así al cliente le avisa cuando la tienda confirma o envía el pedido */
   const f=Date.now(),quien=de==="auto"?(modo||"cli"):de,resumen=pid?"🧾 Nuevo pedido":extra&&extra.img?"📷 Foto"+(txt?": "+txt:""):extra&&extra.aud?"🎤 Audio":txt;
   const c={...base,ult:{txt:resumen,de:quien,f},ultimo:f,ultimoTxt:String(resumen).slice(0,100),ultimoPor:UID,leido:{[UID]:f}};
   if(base.cli&&base.dueno){c.miembros=[...new Set([base.cli,base.dueno])];c.nombres={[base.cli]:base.cliN||"Cliente",[base.dueno]:base.tn||"Tienda"}}
   if(quien==="cli")c.lc=f;if(quien==="tienda")c.lt=f;
-  if(de==="auto")delete c.ultimoPor;
   await nube(DB.doc("chats/"+cid).set(sinUndef(c),{merge:true}));
   if(CHAT_ID===cid&&!ESCUCHA_CHAT)escucharChat(cid);
   return nube(DB.collection(`chats/${cid}/msgs`).add(sinUndef({de,txt:txt||(pid?"🧾 Nuevo pedido":""),f,t:f,pid:pid||null,uid:UID,...(extra||{})})));
