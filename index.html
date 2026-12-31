@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Frontibarrio · Compra en las tiendas de tu barrio</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
@@ -576,7 +576,6 @@ button.stat:hover{border-color:var(--verdeL)}
 .lista .bloque{display:block}
 .lista .bloque .cab{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .lista .rojo,.lista .rojo .ic{color:var(--rojo)}
-html[data-letra="grande"] body{zoom:1.12}
 html.sinAnim *,html.sinAnim *::before,html.sinAnim *::after{animation:none!important;transition:none!important}
 /* perfil en la barra de abajo */
 .avNav{height:23px;display:grid;place-items:center}
@@ -646,6 +645,9 @@ body.enChat{padding-bottom:0}
 .chatRow .hora{font-size:11.5px;color:var(--grisC);font-weight:500}
 .chatRow .lado{margin-left:auto;display:grid;justify-items:end;gap:5px;flex:none}
 .chatRow small.noLeido{color:var(--tinta);font-weight:600}
+/* el deslizado no puede ensanchar la página (si no, Android la agranda y la barra de abajo se sale) */
+html{overflow-x:hidden}
+#app{overflow-x:clip}
 /* deslizar entre pantallas */
 #app.desdeDer>*:not(.chatIn){animation:entraDer .32s cubic-bezier(.2,.8,.2,1) both}
 #app.desdeIzq>*:not(.chatIn){animation:entraIzq .32s cubic-bezier(.2,.8,.2,1) both}
@@ -910,7 +912,6 @@ const ICO={
   enviar:'<path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/>',
   usuario:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
   engrane:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
-  letra:'<path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M15 19l3-8 3 8M15.9 16.5h4.2"/>',
   chispa:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
   candado:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
   lapiz:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
@@ -973,7 +974,7 @@ let MI_TIENDA=null, MIS_PROD=[], CARRITO=leer("tc_carrito",{});
 let CAMBIOS={}, CONF={}, CATST={};
 let FAVS=leer("tc_favs",[]), RESENAS={}, REPORTES=[], PEDIDOS=[];
 let ENCS=[], VOTOS={}, CLIENTE={};
-let AJ={tema:"oscuro",letra:"normal",anim:true,ent:"dom",...leer("tc_ajustes",{})};
+let AJ={tema:"oscuro",anim:true,ent:"dom",...leer("tc_ajustes",{})};
 /* la primera vez siempre arranca en oscuro */
 if(!AJ.temaV2){AJ.tema="oscuro";AJ.temaV2=1;try{localStorage.setItem("tc_ajustes",JSON.stringify(AJ))}catch(e){}}
 let REGLAS={mant:false,mantMsg:"",aviso:"",avisoTipo:"info",nuevas:true,limite:200,prohibidas:""};
@@ -1466,7 +1467,6 @@ function vPerfil(){
     <div class="lista">
       <div class="bloque"><div class="cab"><span class="ic">${ico(document.documentElement.dataset.tema==="oscuro"?"luna":"sol")}</span><div>Tema</div></div>${seg("temaSel",AJ.tema,[["claro","Claro"],["oscuro","Oscuro"],["auto","Automático"]])}</div>
       ${permisoAvisos()&&AJ.avisos!==false?`<label class="interr"><span class="ic">🔔</span><div>Notificaciones<small>Mensajes y pedidos nuevos</small></div><input type="checkbox" id="ajAvisos" checked></label>`:`<button data-a="avisos"><span class="ic">🔔</span><div>Activar notificaciones<small>Te avisa de mensajes y pedidos nuevos</small></div><span class="der">${ico("flecha")}</span></button>`}
-      <label class="interr"><span class="ic">${ico("letra")}</span><div>Letra grande</div><input type="checkbox" id="ajLetra"${AJ.letra==="grande"?" checked":""}></label>
       <label class="interr"><span class="ic">${ico("chispa")}</span><div>Animaciones</div><input type="checkbox" id="ajAnim"${AJ.anim?" checked":""}></label>
       <label class="interr"><span class="ic">${ico("sol")}</span><div>Efectos de luz</div><input type="checkbox" id="ajLuz"${AJ.luz!==false?" checked":""}></label>
       <label class="interr"><span class="ic">${ico("camara")}</span><div>Mejorar fotos al subirlas<small>Corrige color y luz automáticamente</small></div><input type="checkbox" id="ajFoto"${AJ.foto!==false?" checked":""}></label>
@@ -1940,7 +1940,6 @@ document.addEventListener("change",async e=>{
     const nu=(CATST.nuevas||[]).find(c=>c.id===el.dataset.ren);if(nu&&v){nu.n=v;delete CATST.nom[nu.id]}
     N.conf("cats",CATST).then(()=>toast("Nombre guardado"));return}
   if(el.id==="colorLibre"){A.color(el.value);return}
-  if(el.id==="ajLetra"){AJ.letra=el.checked?"grande":"normal";guardar("tc_ajustes",AJ);aplicarAjustes();return}
   if(el.id==="ajLuz"){AJ.luz=el.checked;guardar("tc_ajustes",AJ);aplicarAjustes();return}
   if(el.id==="ajAvisos"){AJ.avisos=el.checked;guardar("tc_ajustes",AJ);syncNativo();toast(el.checked?"Notificaciones activadas":"Notificaciones apagadas");return}
   if(el.id==="ajFoto"){AJ.foto=el.checked;guardar("tc_ajustes",AJ);toast(el.checked?"Las fotos se mejorarán al subirlas":"Las fotos se suben tal cual");return}
@@ -2232,7 +2231,6 @@ const A={
   salir(){ADMIN=false;sessionStorage.removeItem("tc_admin");AP.sel=null;ir("inicio");toast("Saliste del modo administrador")},
   tema(v,b){cambiarTema(document.documentElement.dataset.tema==="oscuro"?"oscuro2claro":"claro2oscuro",b)},
   temaSel(v,b){cambiarTema(v,b)},
-  letra(v){AJ.letra=v;guardar("tc_ajustes",AJ);aplicarAjustes();vPerfil()},
   entPref(v){AJ.ent=v;guardar("tc_ajustes",AJ);vPerfil();toast(v==="dom"?"Domicilio por defecto":"Recoger por defecto")},
   editPerfil:editarPerfil,
   quitarFoto(){FOTOP=null;const a=$("#pAv");a.style.backgroundImage="";$("#pAvI").innerHTML=ico("usuario")},
@@ -2303,7 +2301,7 @@ function aplicarTema(){
   const t=temaReal();document.documentElement.dataset.tema=t;const lz=$("#luz");if(lz)lz.style.setProperty("background-image",`url(${imagenLuz(t)})`,"important");$("#btnTema").innerHTML=ico(t==="oscuro"?"sol":"luna");
   document.querySelector('meta[name=theme-color]').content=t==="oscuro"?"#0f120d":"#ffffff";
 }
-function aplicarAjustes(){document.documentElement.dataset.letra=AJ.letra;document.documentElement.classList.toggle("sinAnim",!AJ.anim);document.documentElement.classList.toggle("sinLuz",AJ.luz===false)}
+function aplicarAjustes(){document.documentElement.classList.toggle("sinAnim",!AJ.anim);document.documentElement.classList.toggle("sinLuz",AJ.luz===false)}
 /* cambio de tema con círculo que se expande desde el botón */
 function cambiarTema(v,b){
   const nuevo=v==="claro2oscuro"?"oscuro":v==="oscuro2claro"?"claro":v;

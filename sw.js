@@ -1,5 +1,5 @@
 /* service worker de frontibarrio: abre sin internet con lo último descargado */
-const CACHE="frontibarrio-v7";
+const CACHE="frontibarrio-v8";
 const BASE=["./","index.html","manifest.json","icono-192.png","icono-512.png","icono-maskable-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -10,7 +10,7 @@ self.addEventListener("fetch",e=>{
   if(u.hostname.includes("googleapis.com")||u.hostname.includes("firebaseio.com"))return;
   /* la página: primero internet para tener la última versión; si no hay, la guardada */
   if(r.mode==="navigate"||u.pathname.endsWith(".html")){
-    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c));return res}).catch(()=>caches.match(r).then(x=>x||caches.match("index.html"))));return;
+    e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c));return res}).catch(()=>caches.match(r).then(x=>x||caches.match("index.html"))));return;
   }
   /* scripts de firebase, íconos y demás: primero lo guardado */
   e.respondWith(caches.match(r).then(x=>x||fetch(r).then(res=>{if(res.ok||res.type==="opaque"){const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c))}return res})));
