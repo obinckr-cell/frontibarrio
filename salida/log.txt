@@ -1,10 +1,10 @@
-12-31 05:22:03.793  3423  3423 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:22:03.863  3423  3423 I FirebaseInitProvider: FirebaseApp initialization successful
-12-31 05:22:04.803  3423  3465 W rontibarrio.app: Long monitor contention with owner TAG (3477) at java.lang.String com.google.firebase.messaging.FirebaseMessaging.a()(SourceFile:154) waiters=0 in java.lang.String com.google.firebase.messaging.FirebaseMessaging.a() for 661ms
-12-31 05:22:11.342  3423  3477 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: java.util.concurrent.ExecutionException: java.io.IOException: AUTHENTICATION_FAILED. Won't retry the operation.
-12-31 05:22:46.547  4655  4749 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:22:53.726  5663  5663 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-12-31 05:22:53.749  5663  5663 I FirebaseInitProvider: FirebaseApp initialization successful
+12-31 05:26:42.903  3102  3102 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-31 05:26:42.917  3102  3102 I FirebaseInitProvider: FirebaseApp initialization successful
+12-31 05:26:43.728  3102  3136 W rontibarrio.app: Long monitor contention with owner TAG (3144) at java.lang.String com.google.firebase.messaging.FirebaseMessaging.a()(SourceFile:154) waiters=0 in java.lang.String com.google.firebase.messaging.FirebaseMessaging.a() for 651ms
+12-31 05:26:54.474  3102  3144 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: java.util.concurrent.ExecutionException: java.io.IOException: AUTHENTICATION_FAILED. Won't retry the operation.
+12-31 05:27:38.778  4852  4940 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-31 05:28:30.755  5979  5979 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-31 05:28:30.761  5979  5979 I FirebaseInitProvider: FirebaseApp initialization successful
     allowStartForeground=DENIED
     startForegroundCount=0
     infoAllowStartForeground=[callingPackage: com.frontibarrio.app; callingUid: 10192; uidState: RCVR; uidBFSL: n/a; intent: Intent { act=com.google.firebase.MESSAGING_EVENT pkg=com.frontibarrio.app }; code:DENIED; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
