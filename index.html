@@ -839,6 +839,22 @@ window.FIREBASE_CONFIG={
 };
 /* para que funcione sin internet y se pueda instalar */
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* actualización automática: al abrir la app o volver a ella mira si hay una versión más nueva publicada y se recarga (nunca mientras escribes, en el chat, vendiendo o en el panel) */
+(function(){
+  if(!location.protocol.startsWith("http"))return;
+  let ult=0;
+  const ocupado=()=>["chat","vender","admin"].includes(typeof VISTA!=="undefined"?VISTA:"")||document.querySelector(".velo.on")||[...document.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea")].some(i=>i===document.activeElement||(i.value&&i.offsetParent));
+  async function mirar(){
+    if(document.hidden||Date.now()-ult<15000)return;ult=Date.now();
+    try{
+      const res=await fetch("index.html",{method:"HEAD",cache:"no-store"}),lm=res.ok&&res.headers.get("last-modified");if(!lm)return;
+      let visto="";try{visto=sessionStorage.getItem("fb_version")||""}catch(e){}
+      if(Date.parse(lm)>Date.parse(document.lastModified)+1000&&visto!==lm&&!ocupado()){try{sessionStorage.setItem("fb_version",lm)}catch(e){return}location.reload()}
+    }catch(e){}
+  }
+  addEventListener("load",()=>setTimeout(mirar,1500));
+  document.addEventListener("visibilitychange",mirar);
+})();
 </script>
 <script>
 /* botón para instalar la app desde la página: si en el repositorio está frontibarrio.apk se ofrece el APK (como Wifood); si no, se instala desde Chrome */
@@ -1482,7 +1498,7 @@ function vPerfil(){
       <button data-a="cerrarSesion"><span class="ic">${ico("salir")}</span><div>Cerrar sesión</div></button>
     </div>
     <div class="lista" style="margin-top:34px"><button data-a="borrarPerfil" class="rojo"><span class="ic">${ico("basura")}</span><div>Borrar mis datos<small>Historial de pedidos, favoritos y perfil</small></div></button></div>
-    <p class="nota" style="text-align:center;margin:18px 0 24px">${esc(nom())} · versión de prueba</p>`;
+    <p class="nota" style="text-align:center;margin:18px 0 24px">${esc(nom())} · versión de prueba<br>Actualizada: ${new Date(document.lastModified).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</p>`;
 }
 let FOTOP;
 const inicU=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();

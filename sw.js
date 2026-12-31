@@ -1,8 +1,11 @@
 /* service worker de frontibarrio: abre sin internet con lo último descargado */
-const CACHE="frontibarrio-v8";
+const CACHE="frontibarrio-v9";
 const BASE=["./","index.html","manifest.json","icono-192.png","icono-512.png","icono-maskable-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>{const viejas=ks.filter(k=>k!==CACHE);return Promise.all(viejas.map(k=>caches.delete(k))).then(()=>self.clients.claim()).then(()=>{
+  /* si había una versión anterior, la página abierta se recarga para mostrar la nueva (sin esperarla, para no bloquear la activación) */
+  if(viejas.length)self.clients.matchAll({type:"window"}).then(l=>l.forEach(c=>c.navigate(c.url).catch(()=>{})));
+})}))});
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=="GET"||u.pathname.endsWith(".apk"))return;
