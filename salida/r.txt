@@ -1,0 +1,5 @@
+TOKEN: 
+proceso antes: []
+aviso para otra cuenta: 
+app cerrada: 
+segundo aviso: 
