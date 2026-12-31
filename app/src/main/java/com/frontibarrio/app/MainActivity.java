@@ -43,12 +43,7 @@ public class MainActivity extends Activity {
       yaPedido = true;
       requestPermissions(new String[] {PERM}, 31);
     }
-    try {
-      FirebaseMessaging.getInstance().getToken().addOnSuccessListener(t -> {
-        Notifs.prefs(this).edit().putString("token", t).apply();
-        js("window.pushToken&&pushToken()");
-      });
-    } catch (Exception e) { /* celular sin servicios de Google: queda el respaldo */ }
+    registrarPush(0);
     int fondo = Color.parseColor("#1d2a14");
     getWindow().setStatusBarColor(fondo);
     getWindow().setNavigationBarColor(fondo);
@@ -81,6 +76,18 @@ public class MainActivity extends Activity {
     web.addJavascriptInterface(new Puente(this), "WifoodNative");
     setContentView(web);
     web.loadUrl(URL);
+  }
+
+  /** Pide a Google el registro de este celular; si aún no está listo, reintenta. */
+  void registrarPush(final int intento) {
+    try {
+      FirebaseMessaging.getInstance().getToken().addOnCompleteListener(t -> {
+        if (t.isSuccessful()) {
+          Notifs.prefs(this).edit().putString("token", t.getResult()).apply();
+          js("window.pushToken&&pushToken()");
+        } else if (intento < 8 && web != null) web.postDelayed(() -> registrarPush(intento + 1), 5000L * (intento + 1));
+      });
+    } catch (Exception e) { /* celular sin servicios de Google: queda el respaldo */ }
   }
 
   void js(String c) { try { if (web != null) web.evaluateJavascript(c, null); } catch (Exception e) { /* cerrándose */ } }
