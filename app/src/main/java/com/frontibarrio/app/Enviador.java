@@ -15,7 +15,7 @@ public class Enviador extends JobService {
       PersistableBundle e = p.getExtras();
       boolean otra = false;
       String error = null;
-      try { enviar(c, e); }
+      try { enviar(c, e); Thread.sleep(1200); Notifs.enviado(c, "chat:" + e.getString("cid")); }
       catch (Red.Fallo f) { if (f.codigo >= 500 || f.codigo == 429) otra = true; else error = "No se pudo enviar tu respuesta. Toca para abrir el chat."; }
       catch (Prohibida f) { error = "No se envió: no se permite la palabra «" + f.getMessage() + "»."; }
       catch (java.io.IOException f) { otra = true; }

@@ -97,6 +97,7 @@ final class Notifs {
     if (!callado) p.edit().putString("ultClave", clave).putLong("ultHora", ahora).commit();
     canales(c);
     int id = idDe(ruta);
+    p.edit().remove("resp_" + id).commit();
     Intent i = new Intent(c, MainActivity.class).putExtra("ruta", ruta)
         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
     PendingIntent pi = PendingIntent.getActivity(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -117,10 +118,19 @@ final class Notifs {
     try { nm(c).notify(id, b.build()); } catch (Exception e) { /* sin permiso */ }
   }
 
-  /** Lo que se ve después de contestar: sin sonido y se va solo. */
-  static void respondido(Context c, String titulo, String texto, String ruta) {
+  /** Ya se envió: se quita, salvo que en ese momento haya llegado otro mensaje de ese chat. */
+  static synchronized void enviado(Context c, String ruta) {
+    String k = "resp_" + idDe(ruta);
+    if (!prefs(c).getBoolean(k, false)) return;
+    prefs(c).edit().remove(k).commit();
+    quitar(c, ruta);
+  }
+
+  /** Lo que se ve después de contestar: sin sonido, hasta que el mensaje quede enviado. */
+  static synchronized void respondido(Context c, String titulo, String texto, String ruta) {
+    prefs(c).edit().putBoolean("resp_" + idDe(ruta), true).commit();
     canales(c);
-    Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, "msg").setTimeoutAfter(4000) : new Notification.Builder(c);
+    Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, "msg") : new Notification.Builder(c);
     b.setSmallIcon(R.drawable.ic_notif).setContentTitle(titulo).setContentText("Tú: " + texto).setAutoCancel(true)
         .setOnlyAlertOnce(true).setColor(0xFF8DC63F);
     try { nm(c).notify(idDe(ruta), b.build()); } catch (Exception e) { /* sin permiso */ }

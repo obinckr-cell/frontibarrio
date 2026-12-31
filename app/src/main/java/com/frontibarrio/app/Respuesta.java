@@ -34,9 +34,9 @@ public class Respuesta extends BroadcastReceiver {
         .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setExtras(e).setBackoffCriteria(10000, JobInfo.BACKOFF_POLICY_LINEAR);
     if (Build.VERSION.SDK_INT >= 31) j.setExpedited(true);
     JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+    Notifs.respondido(c, titulo, x, ruta);
     boolean ok = js.schedule(j.build()) == JobScheduler.RESULT_SUCCESS;
     if (!ok && Build.VERSION.SDK_INT >= 31) ok = js.schedule(j.setExpedited(false).build()) == JobScheduler.RESULT_SUCCESS;
-    if (ok) Notifs.respondido(c, titulo, x, ruta);
-    else Notifs.mostrar(c, titulo, "No se envió tu respuesta. Toca para abrir el chat.", ruta, true);
+    if (!ok) Notifs.mostrar(c, titulo, "No se envió tu respuesta. Toca para abrir el chat.", ruta, true);
   }
 }
