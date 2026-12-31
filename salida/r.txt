@@ -1,4 +1,4 @@
-TOKEN: name="token">dqpLSW7oS0Gv
+TOKEN: name="token">fTpv4PtrSRuP
 proceso antes: []
 aviso para otra cuenta: 
 app cerrada:                 android.text=String (La tienda confirmó el pedido)                 android.title=String (Vancho el del barrio) 
